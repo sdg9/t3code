@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema";
 import type { DraftSessionState } from "~/composerDraftStore";
 import { readLocalStorageValue, useLocalStorage } from "~/hooks/useLocalStorage";
 
-export function projectToolsKey(project: ScopedProjectRef) {
+function projectToolsKey(project: ScopedProjectRef) {
   return `t3:draft-tools:${scopedProjectKey(project)}`;
 }
 
@@ -17,7 +17,7 @@ const Library = Schema.Struct({
   ),
   default: Choice,
 });
-export type ToolLibrary = typeof Library.Type;
+type ToolLibrary = typeof Library.Type;
 const empty: ToolLibrary = { profiles: [], default: {} };
 const libraryKey = (environmentId: ScopedProjectRef["environmentId"]) =>
   `t3:tool-profiles:${environmentId}`;
