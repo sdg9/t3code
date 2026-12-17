@@ -80,6 +80,19 @@ T3 Code signed in to through the MCP gateway. OpenCode 1.x gets
 them only when T3 Code starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
+## Choose tools for a new thread
+
+On web or desktop, select **Skills & MCP** below the project name before sending your first message.
+Search by name, then switch individual items on or off. **All on** and **All off** affect only the
+matching rows in the current tab. Select **Apply** to use the changes for this thread. The number
+beside **Skills & MCP** counts overrides.
+
+Select **Save as project default on this device** before applying to reuse the changes in new
+drafts for this project and environment in this client. To clear that default, select **Reset to
+settings**, check the same box and apply. Unchanged tools follow the environment and project settings.
+
+Only T3-managed MCP servers appear here. Providers can also load their own servers independently.
+
 ## Skills
 
 `"disabledSkills": ["grill-me"]` hides those skills from agents on the environment. Use each skill's

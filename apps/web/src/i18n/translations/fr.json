@@ -1,4 +1,12 @@
 {
+  "c7381ba8b58f0961": "Compétences et MCP",
+  "6d7a221777d8c38c": "Vous pouvez activer ou désactiver les compétences pour Claude, Codex et OpenCode. Seuls les serveurs MCP gérés par T3 sont affichés.",
+  "5b7a10450b9b39b8": "Aucun résultat",
+  "cb81990d392c93f6": "Utiliser par défaut pour ce projet sur cet appareil",
+  "b15fde57be10bebe": "Rétablir les paramètres",
+  "3b27a6a490c52fa4": "Appliquer",
+  "ad8594e13b678b7c": "Tout activer",
+  "25b7aa963582203b": "Tout désactiver",
   "a412efdadf33bfca": "Ce modèle accepte les fichiers audio. Vous pouvez activer l’audio brut dans les paramètres vocaux.",
   "86e2b95d33827ca8": "Paramètres vocaux",
   "fb3692e31c480e22": "Enregistrer un son",

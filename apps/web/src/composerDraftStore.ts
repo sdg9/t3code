@@ -31,6 +31,7 @@ import {
   RuntimeMode,
   ThreadContextRecord,
   ThreadGroup,
+  ThreadToolOverrides,
   sameThreadGroup,
   EnvironmentContextRecord,
   type ServerProvider,
@@ -484,6 +485,7 @@ const PersistedDraftThreadState = Schema.Struct({
   ),
   worktreeRepositories: Schema.optionalKey(Schema.Array(Schema.String)),
   group: Schema.optionalKey(ThreadGroup),
+  toolOverrides: Schema.optionalKey(ThreadToolOverrides),
   promotedTo: Schema.optionalKey(
     Schema.NullOr(
       Schema.Struct({
@@ -603,6 +605,7 @@ export interface DraftSessionState {
    * own draft for the project: it is never the one an ordinary New thread opens.
    */
   group?: ThreadGroup;
+  toolOverrides?: ThreadToolOverrides;
   promotedTo?: ScopedThreadRef | null;
 }
 
@@ -707,6 +710,7 @@ interface ComposerDraftStoreState {
   setDraftThreadContext: (
     threadRef: ComposerThreadTarget,
     options: {
+      toolOverrides?: ThreadToolOverrides;
       branch?: string | null;
       worktreePath?: string | null;
       projectRef?: ScopedProjectRef;
@@ -1894,6 +1898,9 @@ function createDraftThreadState(
       ? { worktreeRepositories: existingThread.worktreeRepositories }
       : {}),
     ...(group ? { group } : {}),
+    ...(!projectChanged && existingThread?.toolOverrides
+      ? { toolOverrides: existingThread.toolOverrides }
+      : {}),
     promotedTo: null,
   };
 }
@@ -1958,6 +1965,7 @@ function draftThreadsEqual(left: DraftThreadState | undefined, right: DraftThrea
     checkoutPullRequestsEqual(left.checkoutPullRequest, right.checkoutPullRequest) &&
     worktreeRepositoriesEqual(left.worktreeRepositories, right.worktreeRepositories) &&
     sameThreadGroup(left.group, right.group) &&
+    left.toolOverrides === right.toolOverrides &&
     scopedThreadRefsEqual(left.promotedTo, right.promotedTo)
   );
 }
@@ -2153,6 +2161,9 @@ function normalizePersistedDraftThreads(
             }
           : {}),
         ...(isThreadGroup(candidateDraftThread.group) ? { group: candidateDraftThread.group } : {}),
+        ...(isToolOverrides(candidateDraftThread.toolOverrides)
+          ? { toolOverrides: candidateDraftThread.toolOverrides }
+          : {}),
         promotedTo,
       };
     }
@@ -2226,6 +2237,7 @@ function normalizePersistedDraftThreads(
 }
 
 const isThreadGroup = Schema.is(ThreadGroup);
+const isToolOverrides = Schema.is(ThreadToolOverrides);
 const decodePersistedModelSelection = Schema.decodeUnknownOption(ModelSelection);
 
 /** Storage v3-v5 wrote `provider` and object-shaped options; the schema upgrades both. */
@@ -3011,6 +3023,9 @@ function toHydratedDraftThreadState(
       ? { worktreeRepositories: persistedDraftThread.worktreeRepositories }
       : {}),
     ...(persistedDraftThread.group ? { group: persistedDraftThread.group } : {}),
+    ...(persistedDraftThread.toolOverrides
+      ? { toolOverrides: persistedDraftThread.toolOverrides }
+      : {}),
     promotedTo: persistedDraftThread.promotedTo
       ? scopeThreadRef(
           persistedDraftThread.promotedTo.environmentId as EnvironmentId,
@@ -3312,11 +3327,15 @@ const composerDraftStore = create<ComposerDraftStoreState>()(
               ...(checkoutPullRequest ? { checkoutPullRequest } : {}),
               ...(worktreeRepositories ? { worktreeRepositories } : {}),
               ...(existing.group ? { group: existing.group } : {}),
+              ...(!projectChanged && (options.toolOverrides ?? existing.toolOverrides)
+                ? { toolOverrides: options.toolOverrides ?? existing.toolOverrides }
+                : {}),
               promotedTo: existing.promotedTo ?? null,
             };
             const isUnchanged =
               nextDraftThread.environmentId === existing.environmentId &&
               nextDraftThread.projectId === existing.projectId &&
+              nextDraftThread.toolOverrides === existing.toolOverrides &&
               nextDraftThread.logicalProjectKey === existing.logicalProjectKey &&
               nextDraftThread.environmentSelection === existing.environmentSelection &&
               nextDraftThread.loadBalancedEnvironmentId === existing.loadBalancedEnvironmentId &&

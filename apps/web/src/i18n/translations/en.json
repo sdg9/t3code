@@ -1,4 +1,12 @@
 {
+  "c7381ba8b58f0961": "Skills & MCP",
+  "6d7a221777d8c38c": "Skill switches work with Claude, Codex and OpenCode. Only MCP servers managed by T3 appear here.",
+  "5b7a10450b9b39b8": "No results",
+  "cb81990d392c93f6": "Save as project default on this device",
+  "b15fde57be10bebe": "Reset to settings",
+  "3b27a6a490c52fa4": "Apply",
+  "ad8594e13b678b7c": "All on",
+  "25b7aa963582203b": "All off",
   "a412efdadf33bfca": "This model accepts audio. You can turn on raw audio in Voice settings.",
   "86e2b95d33827ca8": "Voice settings",
   "fb3692e31c480e22": "Record audio",

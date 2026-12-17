@@ -1,4 +1,12 @@
 {
+  "c7381ba8b58f0961": "Habilidades y MCP",
+  "6d7a221777d8c38c": "Puedes activar o desactivar habilidades en Claude, Codex y OpenCode. Solo se muestran los servidores MCP gestionados por T3.",
+  "5b7a10450b9b39b8": "Sin resultados",
+  "cb81990d392c93f6": "Guardar como predeterminado del proyecto en este dispositivo",
+  "b15fde57be10bebe": "Restablecer ajustes",
+  "3b27a6a490c52fa4": "Aplicar",
+  "ad8594e13b678b7c": "Activar todo",
+  "25b7aa963582203b": "Desactivar todo",
   "a412efdadf33bfca": "Este modelo admite audio. Puedes activar el audio original en los ajustes de voz.",
   "86e2b95d33827ca8": "Ajustes de voz",
   "fb3692e31c480e22": "Grabar audio",

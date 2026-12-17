@@ -1,3 +1,4 @@
+import { draftToolOptions } from "./draftToolOptions";
 import { useMessages, msg, plural, part } from "gt-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 
@@ -199,6 +200,11 @@ export function useMultipleModelSend(input: MultipleModelSendInput) {
                   bootstrap: {
                     createThread: {
                       projectId: project.id,
+                      ...draftToolOptions(
+                        draftId ? useComposerDraftStore.getState().getDraftSession(draftId) : null,
+                        environmentId,
+                        project.id,
+                      ),
                       title,
                       modelSelection: target.selection,
                       runtimeMode,

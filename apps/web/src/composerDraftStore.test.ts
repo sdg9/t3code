@@ -1037,6 +1037,9 @@ describe("composerDraftStore project draft thread mapping", () => {
       otherDraftId,
     );
 
+    const toolOverrides = { skills: { deploy: false }, mcpServers: { docs: true } };
+    next.setDraftThreadContext(draftId, { toolOverrides });
+    next.setDraftThreadContext(otherDraftId, { toolOverrides });
     // The empty group draft keeps its group when it moves machine and when the app reloads.
     next.setDraftThreadContext(otherDraftId, { projectRef: remoteProjectRef });
     const state = useComposerDraftStore.getState();
@@ -1049,6 +1052,8 @@ describe("composerDraftStore project draft thread mapping", () => {
       logicalProjectKey: logicalKey,
       group,
     });
+    expect(hydrated.draftThreadsByThreadKey[draftId]?.toolOverrides).toEqual(toolOverrides);
+    expect(hydrated.draftThreadsByThreadKey[otherDraftId]?.toolOverrides).toBeUndefined();
     expect(hydrated.draftThreadsByThreadKey[draftId]?.group).toBeUndefined();
     expect(hydrated.logicalProjectDraftThreadKeyByLogicalProjectKey[logicalKey]).toBe(draftId);
   });
