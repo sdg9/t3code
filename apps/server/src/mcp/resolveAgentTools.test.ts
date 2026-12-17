@@ -98,6 +98,10 @@ describe("resolveAgentTools", () => {
     const off = { ...settings, disabledAgentMcpServers: ["figma", "docs", "tracker", "figma"] };
     const tools = resolveAgentTools(off, projectId);
     expect(tools.disabledAgentMcpServers).toEqual(["figma"]);
+    expect(
+      resolveAgentTools(off, projectId, { agentMcpServers: { docs: false, local: false } })
+        .disabledAgentMcpServers,
+    ).toEqual(["figma", "local"]);
     expect(tools.servers.map((server) => server.name)).toEqual(["docs", "tracker"]);
     // The notice and every project agree: a name T3 defines in a project is never "turned off".
     expect(resolveAgentTools(off, null).disabledAgentMcpServers).toEqual(["figma"]);

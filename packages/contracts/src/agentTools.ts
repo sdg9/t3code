@@ -151,6 +151,8 @@ export type DisabledSkillsProjectOverride = typeof DisabledSkillsProjectOverride
  * skipped: a thread switches servers, it never defines one.
  */
 export const ThreadToolOverrides = Schema.Struct({
+  /** A thread can deny agent-native servers, never lift an environment denial. */
+  agentMcpServers: Schema.optionalKey(Schema.Record(TrimmedNonEmptyString, Schema.Literal(false))),
   mcpServers: Schema.optionalKey(Schema.Record(TrimmedNonEmptyString, Schema.Boolean)),
   skills: Schema.optionalKey(Schema.Record(TrimmedNonEmptyString, Schema.Boolean)),
 });

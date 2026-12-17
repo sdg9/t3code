@@ -80,18 +80,36 @@ T3 Code signed in to through the MCP gateway. OpenCode 1.x gets
 them only when T3 Code starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
-## Choose tools for a new thread
+## Choose skills and MCP servers
 
-On web or desktop, select **Skills & MCP** below the project name before sending your first message.
-Search by name, then switch individual items on or off. **All on** and **All off** affect only the
-matching rows in the current tab. Select **Apply** to use the changes for this thread. The number
-beside **Skills & MCP** counts overrides.
+On web or desktop, open **Skills & MCP** below the project name before your first message.
+In an existing thread, select the sliders beside the title. Wait for the current turn to finish
+before applying changes. The next message uses the new tools.
 
-Select **Save as project default on this device** before applying to reuse the changes in new
-drafts for this project and environment in this client. To clear that default, select **Reset to
-settings**, check the same box and apply. Unchanged tools follow the environment and project settings.
+Pick **Minimal** to turn off the listed tools, or start with **AWS**, **Game development** or
+**T3 Development**. These starting points match skills by name and turn off listed MCP servers.
+Review the switches before applying. Search filters by name. **All on** and **All off** affect
+only the matching rows in the current tab.
 
-Only T3-managed MCP servers appear here. Providers can also load their own servers independently.
+Choose **Save as…** to name a profile. To edit one, select it, change the switches and choose
+**Update**. Finish with **Apply** to keep your changes, including profile edits and deletions.
+Closing the picker without applying discards the changes.
+
+- **This thread** leaves defaults unchanged.
+- **Project default** applies the selection to new drafts in this project.
+- **Global default** applies it to new drafts across projects on the selected machine, unless
+  the project has its own default.
+- **Use global default** removes the project's override.
+
+Profiles and defaults stay in this browser or desktop app, separately for each connected machine.
+Defaults linked to a named profile follow its updates. Existing threads keep their own switches.
+Newly discovered tools follow settings until you change them. **Reset to settings** clears
+the switches for the scope you apply it to.
+
+The MCP tab includes T3-managed servers. With permission to manage providers, you can also
+turn off servers discovered in Claude and Codex configuration. Turning them back on removes
+the thread's restriction. It leaves the provider's own configuration and machine-wide blocks intact.
+Servers supplied by plugins or other sources can remain available.
 
 ## Skills
 

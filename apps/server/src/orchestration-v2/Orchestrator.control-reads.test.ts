@@ -521,7 +521,7 @@ it.effect("a change to a thread's tool overrides waits for its work and replaces
         type: "thread.tool-overrides.set",
         commandId,
         threadId,
-        toolOverrides: { mcpServers: { github: true } },
+        toolOverrides: { mcpServers: { github: true }, agentMcpServers: { local: false } },
       });
 
     yield* request("pending");
@@ -534,6 +534,7 @@ it.effect("a change to a thread's tool overrides waits for its work and replaces
     yield* setOverrides(changed);
     assert.deepEqual((yield* projections.getThreadProjection(threadId)).thread.toolOverrides, {
       mcpServers: { github: true },
+      agentMcpServers: { local: false },
     });
     assert.deepEqual(
       (yield* outbox.listByCommandId(changed)).map((effect) => effect.request),

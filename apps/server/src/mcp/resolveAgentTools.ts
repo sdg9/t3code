@@ -38,9 +38,10 @@ export function resolveAgentTools(
     .map(([name, server]) => ({ name, transport: server.transport }))
     .toSorted((left, right) => left.name.localeCompare(right.name));
   // A server T3 itself gives the agent has its own switch; the list only reaches the agent's own.
-  const agentServersOff = settings.disabledAgentMcpServers.filter(
-    (name) => !isT3McpServer(settings, name),
-  );
+  const agentServersOff = [
+    ...settings.disabledAgentMcpServers,
+    ...Object.keys(threadOverrides?.agentMcpServers ?? {}),
+  ].filter((name) => !isT3McpServer(settings, name));
   return agentTools(servers, effective.disabledSkills, agentServersOff);
 }
 
